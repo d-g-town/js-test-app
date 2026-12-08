@@ -6,6 +6,9 @@ name: Deploy to js-test-app
 jobs:
     porter-deploy:
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            id-token: write
         steps:
             - name: Checkout code
               uses: actions/checkout@v4
@@ -18,10 +21,9 @@ jobs:
               timeout-minutes: 30
               run: porter apply
               env:
-                PORTER_APP_NAME: js-test-app
+                PORTER_APPLICATION_ID: 67b3a58f-2adc-47a8-ac4d-c350f1822f43
                 PORTER_CLUSTER: "2"
-                PORTER_DEPLOYMENT_TARGET_ID: 4c1d8faf-7319-46d2-8397-4551c7d4037d
+                PORTER_DEPLOYMENT_TARGET_ID: 881d0156-02a3-4859-ab19-11adb38a91a4
                 PORTER_HOST: https://dgtown2.withporter.run
                 PORTER_PROJECT: "1"
                 PORTER_TAG: ${{ steps.vars.outputs.sha_short }}
-                PORTER_TOKEN: ${{ secrets.PORTER_APP_1_10 }}
